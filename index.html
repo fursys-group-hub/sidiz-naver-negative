@@ -199,11 +199,23 @@ body{background:#D9DEE6;padding:28px}
 .grade-info,.score-filter,.filter-box{background:#F6F7F9;border-color:#ECEEF2;border-radius:14px}
 .ddbtn,.rv-dd-btn{border-radius:99px;background:#fff}
 .excel-btn{border-radius:50%;border:none}
+/* 쿼리 증감 인사이트 */
+.qkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.qk{background:#F6F7F9;border-radius:18px;padding:16px 18px}
+.qk-v{font-size:26px;font-weight:300;letter-spacing:-1px;color:var(--dark);margin:6px 0 7px;line-height:1}
+.qk-s{font-size:11px;color:var(--g2);line-height:1.7}
+.qup{color:var(--gn);font-weight:600}.qdn{color:var(--rd);font-weight:600}.qnt{color:#4B5160;font-weight:600}
+.qlist{display:flex;flex-direction:column}
+.qi{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-top:1px solid #F1F3F6;font-size:12px;color:#4B5160;line-height:1.75;word-break:keep-all}
+.qi b{font-weight:600;color:var(--dark)}
+.qi-tag{flex-shrink:0;width:72px;text-align:center;font-size:10px;font-weight:600;padding:2px 0;border-radius:99px;background:#F1F3F6;color:#4B5160;margin-top:2px}
+.qi-tag.warn{background:#FFF0F0;color:var(--rd)}
 @media(max-width:900px){
   body{padding:10px}.wrap{padding:16px;border-radius:24px}
   .tnav-l{gap:12px}.nb{padding:8px 12px;font-size:12px}
   .page-title{font-size:26px}
   .kgrid6{grid-template-columns:repeat(2,1fr)}.cgrid2,.cgridd{grid-template-columns:1fr}
+  .qkgrid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -309,16 +321,6 @@ body{background:#D9DEE6;padding:28px}
           <div class="ctit">리뷰 유형 비중</div><div class="csub" id="rtsub">-</div>
           <div class="leg" id="rtleg"></div>
           <div style="position:relative;height:175px"><canvas id="c4t"></canvas></div>
-        </div>
-
-        <!-- 구매자수 -->
-        <div class="cc">
-          <div class="ctit">구매자수 추이</div><div class="csub" id="bsub">-</div>
-          <div class="leg">
-            <div class="li"><div class="lr" style="background:#111"></div><span id="blbl1">올해</span></div>
-            <div class="li"><div style="width:14px;height:0;border-top:1.5px dashed #999;flex-shrink:0"></div><span id="blbl2">전년</span></div>
-          </div>
-          <div style="position:relative;height:145px"><canvas id="c2"></canvas></div>
         </div>
       </div>
     </div>
@@ -466,26 +468,32 @@ body{background:#D9DEE6;padding:28px}
         <div class="fblock">
           <div class="frow"><span class="flbl">연도</span><div id="yr3" style="display:flex;gap:4px"></div></div>
         </div>
+        <!-- 쿼리 증감 인사이트 (규칙 기반 자동 계산, AI 호출 없음) -->
+        <div class="cc">
+          <div class="ctit">쿼리 증감 인사이트</div><div class="csub" id="qisub">-</div>
+          <div class="qkgrid" id="qikpi"></div>
+          <div class="qlist" id="qilist"></div>
+        </div>
         <div class="cc" style="margin-bottom:16px">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-            <div><div class="ctit">브랜드 키워드</div><div class="csub">구분2 기준 색상 통일 · G열(PC+MO) 합산 기준</div></div>
+            <div><div class="ctit">브랜드 키워드</div><div class="csub">주차별 · 매주 월요일 기준 최근 한 달 검색수 · 구분2 기준 색상 통일 · G열(PC+MO) 합산 기준 · 빨간 테두리 점 = 입력 확인 필요</div></div>
             <div id="leg3brand" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:560px"></div>
           </div>
-          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_brand" role="img" aria-label="브랜드 키워드 월별 쿼리수 추이"></canvas></div>
+          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_brand" role="img" aria-label="브랜드 키워드 주차별 쿼리수 추이"></canvas></div>
         </div>
         <div class="cc" style="margin-bottom:16px">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-            <div><div class="ctit">제품명 키워드</div><div class="csub">구분2 기준 색상 통일 · G열(PC+MO) 합산 기준</div></div>
+            <div><div class="ctit">제품명 키워드</div><div class="csub">주차별 · 매주 월요일 기준 최근 한 달 검색수 · 구분2 기준 색상 통일 · G열(PC+MO) 합산 기준 · 빨간 테두리 점 = 입력 확인 필요</div></div>
             <div id="leg3prod" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:560px"></div>
           </div>
-          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_prod" role="img" aria-label="제품명 키워드 월별 쿼리수 추이"></canvas></div>
+          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_prod" role="img" aria-label="제품명 키워드 주차별 쿼리수 추이"></canvas></div>
         </div>
         <div class="cc" style="margin-bottom:16px">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-            <div><div class="ctit">일반 키워드</div><div class="csub">키워드별 고유 색상 · G열(PC+MO) 합산 기준</div></div>
+            <div><div class="ctit">일반 키워드</div><div class="csub">주차별 · 매주 월요일 기준 최근 한 달 검색수 · 키워드별 고유 색상 · G열(PC+MO) 합산 기준 · 빨간 테두리 점 = 입력 확인 필요</div></div>
             <div id="leg3gen" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:560px"></div>
           </div>
-          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_gen" role="img" aria-label="일반 키워드 월별 쿼리수 추이"></canvas></div>
+          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_gen" role="img" aria-label="일반 키워드 주차별 쿼리수 추이"></canvas></div>
         </div>
       </div>
     </div>
@@ -798,26 +806,6 @@ function renderTab1(p1){
     x:{grid:{display:false},ticks:{font:{size:9,family:'Inter'},color:'#AAA'},border:{display:false}},
     y:{grid:{color:'rgba(0,0,0,0.03)'},ticks:{font:{size:9,family:'Inter'},color:'#AAA'},border:{display:false},position:'left'},
   }}});
-
-  // c2: 구매자수
-  const buyD=ml.map((_,i)=>cur.find(x=>x.month===i+1)?.buyers||null);
-  const prevBuy=ml.map((_,i)=>prev.find(x=>x.month===i+1)?.buyers||null);
-  document.getElementById('bsub').textContent=`${selYear}년 / ${selYear-1}년 비교`;
-  mkC('c2',{type:'bar',data:{labels:ml,datasets:[
-    {label:`${selYear-1}년`,data:prevBuy,type:'line',fill:false,tension:0.4,
-     borderColor:'#999',borderWidth:1.5,borderDash:[5,4],pointRadius:0,order:1},
-    {label:`${selYear}년`,data:buyD,type:'bar',backgroundColor:'#111',borderRadius:5,
-     barPercentage:0.5,order:2,_showLabel:true,_fmt:v=>v?fNum(v):''},
-  ]},options:{...bO,layout:{padding:{top:14}},plugins:{...bO.plugins,tooltip:{
-    backgroundColor:'rgba(17,17,17,0.88)',titleFont:{size:10,family:'Inter'},bodyFont:{size:10,family:'Inter'},cornerRadius:8,padding:8,
-    mode:'index',intersect:false,
-    filter(item){return item.raw!==null&&item.raw!==undefined;},
-    callbacks:{label(ctx){
-      const v=ctx.raw,l=ctx.dataset.label;
-      if(v===null||v===undefined) return null;
-      return ` ${l}: ${fNum(v)}명`;
-    }}
-  }}}});
 
   // c4: 리뷰수 (주차별 막대, 선택 월 강조, 전년 동주차는 뒤에 회색 그림자 막대)
   const allWk=parseWeekly();
@@ -1476,8 +1464,10 @@ function parseTab3(){
     // 2026.01.01 / 2026-01-01 / 2026/01/01 모두 대응
     const p=d.split(/[.\-\/]/);
     if(!p[0]||!p[1]) return null;
-    const year=parseInt(p[0]),month=parseInt(p[1]);
+    const year=parseInt(p[0]),month=parseInt(p[1]),day=parseInt(p[2])||1;
     if(!year||!month) return null;
+    // 시트는 매주 월요일 기록 → 기록 날짜 = 주차
+    const date=`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
     const g1=String(r['구분1']||'').trim();
     const g2=String(r['구분2']||'').trim();
     const kw=String(r['키워드명']||'').trim();
@@ -1486,8 +1476,75 @@ function parseTab3(){
     const vals=Object.values(r);
     const rawQ=r['쿼리']??r['QUERY']??r['query']??r['G']??vals[6]??0;
     const query=parseInt(String(rawQ).replace(/,/g,''))||0;
-    return{year,month,g1,g2,kw,query};
+    return{year,month,date,g1,g2,kw,query};
   }).filter(Boolean);
+}
+
+// ===== 탭3: 주차별 시리즈 =====
+const qLbl=d=>`${parseInt(d.slice(5,7))}/${parseInt(d.slice(8,10))}`;
+
+// 키워드별 주차 값 (0/빈칸 = 미기록 → null)
+function qSeries(rows,dates){
+  const m={};
+  rows.forEach(r=>{
+    if(!m[r.kw]) m[r.kw]={kw:r.kw,g1:r.g1,g2:r.g2,byDate:{}};
+    if(r.query>0) m[r.kw].byDate[r.date]=r.query;
+  });
+  Object.values(m).forEach(s=>{
+    s.vals=dates.map(d=>s.byDate[d]??null);
+    s.bad=qOutliers(s.vals);
+  });
+  return m;
+}
+
+// 한 주만 앞뒤 주와 동떨어졌다가 돌아온 값 = 입력 오류 의심 (그래프에 표시, 증감 계산에서는 제외)
+function qOutliers(v){
+  const bad=new Set();
+  for(let i=1;i<v.length-1;i++){
+    const a=v[i-1],x=v[i],b=v[i+1];
+    if(a==null||x==null||b==null) continue;
+    const r1=x/a,r2=x/b;
+    if(Math.abs(a/b-1)<0.2&&((r1>1.5&&r2>1.5)||(r1<0.67&&r2<0.67))) bad.add(i);
+  }
+  return bad;
+}
+const qv=(s,i)=>s.bad.has(i)?null:s.vals[i];
+function qPrevIdx(s,i){for(let j=i-1;j>=0;j--) if(qv(s,j)!=null) return j;return -1;}
+const qPct=(cur,prev)=>prev?(cur/prev-1)*100:null;
+const qPctTxt=(p,neutral)=>p==null?'-':`<span class="${neutral?'qnt':p>=0?'qup':'qdn'}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}%</span>`;
+
+// 묶음 합계 증감 — 두 주 모두 값이 있는 키워드끼리만 비교 (신규 키워드로 부풀지 않게)
+function qGroupChg(list,i,j){
+  let cur=0,prev=0;
+  list.forEach(s=>{const a=qv(s,i),b=qv(s,j);if(a!=null&&b!=null){cur+=a;prev+=b;}});
+  return prev?{cur,prev,pct:qPct(cur,prev)}:null;
+}
+const qGroupSum=(list,i)=>list.reduce((t,s)=>t+(qv(s,i)||0),0);
+
+// 마지막 주부터 거꾸로 같은 방향으로 몇 주 연속 움직였는지 (+상승 / -하락)
+function qStreak(chgAt,L){
+  let n=0,dir=0;
+  for(let i=L;i>=1;i--){
+    const c=chgAt(i);
+    if(c==null||c===0) break;
+    const d=c>0?1:-1;
+    if(dir&&d!==dir) break;
+    dir=d;n++;
+  }
+  return n*dir;
+}
+function qKwStreak(s,L){
+  if(qv(s,L)==null) return 0;
+  const pts=s.vals.map((_,i)=>i).filter(i=>qv(s,i)!=null);
+  let n=0,dir=0;
+  for(let k=pts.length-1;k>=1;k--){
+    const c=qv(s,pts[k])-qv(s,pts[k-1]);
+    if(c===0) break;
+    const d=c>0?1:-1;
+    if(dir&&d!==dir) break;
+    dir=d;n++;
+  }
+  return n*dir;
 }
 
 const Q_BRAND_COLORS={
@@ -1499,6 +1556,7 @@ const Q_BRAND_COLORS={
 };
 const Q_GEN_COLORS=['#E53935','#8E24AA','#1E88E5','#00897B','#F4511E','#6D4C41','#3949AB','#00ACC1','#43A047','#FB8C00','#D81B60','#5E35B1','#00838F','#558B2F'];
 const Q_DASHES=[[],[5,3],[2,2],[6,2],[5,2,2,2],[8,3],[3,3],[6,2,2,2],[7,2],[2,4],[6,4],[3,2,3],[4,4],[8,4]];
+const Q_HIDE_DEFAULT=['이케아']; // 검색량이 다른 키워드보다 10배 이상 커서 기본 숨김 (범례에서 켤 수 있음)
 
 function getBrandColor(g2,idx){
   const pal=Q_BRAND_COLORS[g2];
@@ -1507,15 +1565,8 @@ function getBrandColor(g2,idx){
   return{color:fallbacks[idx%fallbacks.length],dash:idx===0?[]:[5,3]};
 }
 
-function buildQDatasets(rows,type){
-  const MONTHS=Array.from({length:12},(_,i)=>i+1);
-  const keyMap={};
-  rows.forEach(r=>{
-    const key=type==='gen'?r.kw:r.kw;
-    const g2=r.g2;
-    if(!keyMap[key]) keyMap[key]={g2,data:{}};
-    keyMap[key].data[r.month]=(keyMap[key].data[r.month]||0)+r.query;
-  });
+function buildQDatasets(rows,type,dates){
+  const keyMap=qSeries(rows,dates);
   const keys=Object.keys(keyMap);
   const g2Groups={};
   keys.forEach(k=>{
@@ -1535,10 +1586,14 @@ function buildQDatasets(rows,type){
       const cd=getBrandColor(g2,idxInG2);
       color=cd.color;dash=cd.dash;
     }
-    const data=MONTHS.map(m=>keyMap[k].data[m]||null);
+    const data=entry.vals,bad=entry.bad;
     return{label:k,g2:entry.g2,data,borderColor:color,backgroundColor:'transparent',
-      borderWidth:2,borderDash:dash,pointRadius:3,pointHoverRadius:5,
-      pointBackgroundColor:color,tension:0.35,hidden:false,_color:color};
+      borderWidth:2,borderDash:dash,spanGaps:true,
+      pointRadius:data.map((_,i)=>bad.has(i)?5:2),pointHoverRadius:5,
+      pointBackgroundColor:data.map((_,i)=>bad.has(i)?'#fff':color),
+      pointBorderColor:data.map((_,i)=>bad.has(i)?'#D93030':color),
+      pointBorderWidth:data.map((_,i)=>bad.has(i)?2:1),
+      tension:0.35,hidden:Q_HIDE_DEFAULT.includes(k),_color:color,_bad:bad};
   });
 }
 
@@ -1553,16 +1608,19 @@ function buildLegend(legEl,chartId,datasets){
 
   const hidden={};
   datasets.forEach((ds,i)=>{
-    hidden[ds.label]=false;
+    hidden[ds.label]=!!ds.hidden;
     const btn=document.createElement('button');
-    btn.className='rating-pill on';
-    btn.style.cssText=`font-size:10px;padding:3px 10px;display:flex;align-items:center;gap:4px`;
+    btn.className='rating-pill'+(ds.hidden?'':' on');
+    btn.style.cssText=`font-size:10px;padding:3px 10px;display:flex;align-items:center;gap:4px;opacity:${ds.hidden?'0.35':'1'}`;
     btn.innerHTML=`<span style="width:7px;height:7px;border-radius:50%;background:${ds._color};flex-shrink:0;display:inline-block"></span>${ds.label}`;
     btn.dataset.key=ds.label;
     legEl.appendChild(btn);
   });
+  // 기본 숨김 키워드가 있으면 '전체'도 꺼진 상태로 시작
+  if(datasets.some(ds=>ds.hidden)){allBtn.classList.remove('on');allBtn.style.opacity='0.35';}
 
-  legEl.addEventListener('click',e=>{
+  // 연도 바꿀 때마다 다시 그려지므로 리스너가 쌓이지 않게 onclick으로 교체
+  legEl.onclick=e=>{
     const btn=e.target.closest('[data-role],[data-key]');
     if(!btn) return;
     const chart=qCharts[chartId];
@@ -1589,17 +1647,16 @@ function buildLegend(legEl,chartId,datasets){
       allBtn.style.opacity=allOn?'1':'0.35';
     }
     chart.update();
-  });
+  };
 }
 
-function makeQChart(canvasId,datasets){
+function makeQChart(canvasId,datasets,labels){
   if(qCharts[canvasId]){qCharts[canvasId].destroy();delete qCharts[canvasId];}
   const canvas=document.getElementById(canvasId);
   if(!canvas) return;
-  const MONTHS=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
   const chart=new Chart(canvas,{
     type:'line',
-    data:{labels:MONTHS,datasets},
+    data:{labels,datasets},
     options:{
       responsive:true,maintainAspectRatio:false,
       interaction:{mode:'index',intersect:false},
@@ -1618,22 +1675,30 @@ function makeQChart(canvasId,datasets){
             const {chart,tooltip}=ctx;
             if(tooltip.opacity===0){ttEl.style.opacity='0';return;}
             const items=tooltip.dataPoints||[];
-            const month=items[0]?.label||'';
+            const wk=items[0]?.label||'';
             const visible=items.filter(i=>!chart.data.datasets[i.datasetIndex].hidden);
             // 쿼리 높은 순 정렬
             visible.sort((a,b)=>b.parsed.y-a.parsed.y);
             const total=visible.reduce((s,i)=>s+i.parsed.y,0);
-            let html=`<div style="font-size:12px;font-weight:500;color:#111;margin-bottom:6px;border-bottom:1px solid #F0F0F0;padding-bottom:4px">${month}</div>`;
+            let html=`<div style="font-size:12px;font-weight:500;color:#111;margin-bottom:6px;border-bottom:1px solid #F0F0F0;padding-bottom:4px">${wk} 기록</div>`;
             visible.forEach(i=>{
-              const col=chart.data.datasets[i.datasetIndex].borderColor;
-              html+=`<div style="display:flex;justify-content:space-between;gap:16px;line-height:1.9"><span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:${col};flex-shrink:0;display:inline-block"></span>${i.dataset.label}</span><span>${i.parsed.y.toLocaleString()}</span></div>`;
+              const ds=chart.data.datasets[i.datasetIndex],col=ds.borderColor;
+              // 전주 대비 (입력 의심 값은 건너뛰고 직전 정상 값과 비교)
+              let chg='';
+              if(ds._bad.has(i.dataIndex)) chg='<span style="color:#D93030">입력 확인</span>';
+              else{
+                let j=i.dataIndex-1;
+                while(j>=0&&(ds.data[j]==null||ds._bad.has(j))) j--;
+                if(j>=0) chg=qPctTxt(qPct(i.parsed.y,ds.data[j]));
+              }
+              html+=`<div style="display:flex;justify-content:space-between;gap:16px;line-height:1.9"><span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:${col};flex-shrink:0;display:inline-block"></span>${i.dataset.label}</span><span>${i.parsed.y.toLocaleString()} <span style="display:inline-block;min-width:58px;text-align:right;font-size:10px">${chg}</span></span></div>`;
             });
             html+=`<div style="display:flex;justify-content:space-between;gap:16px;font-weight:500;color:#111;border-top:1px solid #F0F0F0;margin-top:4px;padding-top:4px"><span>합계</span><span>${total.toLocaleString()}</span></div>`;
             ttEl.innerHTML=html;
             const rect=canvas.getBoundingClientRect();
             const sy=window.scrollY||document.documentElement.scrollTop;
             let left=rect.left+tooltip.caretX+14;
-            if(left+200>window.innerWidth) left=rect.left+tooltip.caretX-214;
+            if(left+280>window.innerWidth) left=rect.left+tooltip.caretX-294;
             ttEl.style.left=left+'px';
             ttEl.style.top=(rect.top+sy+tooltip.caretY-20)+'px';
             ttEl.style.opacity='1';
@@ -1641,7 +1706,7 @@ function makeQChart(canvasId,datasets){
         }
       },
       scales:{
-        x:{grid:{color:'rgba(128,128,128,.07)'},ticks:{font:{size:11},color:'#888',autoSkip:false,maxRotation:0}},
+        x:{grid:{color:'rgba(128,128,128,.07)'},ticks:{font:{size:11},color:'#888',autoSkip:true,maxRotation:0}},
         y:{grid:{color:'rgba(128,128,128,.07)'},ticks:{font:{size:11},color:'#888',callback:v=>v.toLocaleString()}}
       }
     }
@@ -1650,23 +1715,132 @@ function makeQChart(canvasId,datasets){
   return chart;
 }
 
+// ===== 탭3: 쿼리 증감 인사이트 (규칙 기반 자동 계산 — AI 호출 없음) =====
+function qInsights(rows,dates){
+  const L=dates.length-1;
+  if(L<1) return null;
+  const S=Object.values(qSeries(rows,dates)),P=Math.max(0,L-4),NW=L-P;
+  const W=i=>qLbl(dates[i]);
+  const sdBrand=S.filter(s=>s.g1==='브랜드'&&s.g2==='시디즈');
+  const sdProd=S.filter(s=>s.g1==='제품명'&&s.g2==='시디즈');
+  const market=S.filter(s=>s.g1==='일반');
+  const kpis=[],items=[];
+
+  const tile=(label,list)=>{
+    const w=qGroupChg(list,L,L-1),m=qGroupChg(list,L,P);
+    kpis.push({label,val:qGroupSum(list,L).toLocaleString(),
+      sub:`전주 대비 ${qPctTxt(w?.pct)}<br>${NW}주 전 대비 ${qPctTxt(m?.pct)}`});
+    return m;
+  };
+  const mB=tile('시디즈 브랜드 검색',sdBrand);
+  tile('시디즈 제품명 검색',sdProd);
+  const mM=tile('의자 시장 (일반 키워드)',market);
+
+  // 시장 대비: 시장 전체가 빠진 건지, 시디즈만 빠진 건지
+  if(mB&&mM){
+    const gap=mB.pct-mM.pct,same=Math.abs(gap)<3;
+    kpis.push({label:`시장 대비 시디즈 (${NW}주)`,val:`${gap>=0?'+':''}${gap.toFixed(1)}%p`,
+      color:same?'':gap>0?'var(--gn)':'var(--rd)',
+      sub:same?'시장과 비슷하게 움직였어요':gap>0?'시장보다 선방했어요':'시장보다 더 빠졌어요'});
+    items.push({tag:'시장 대비',html:`최근 ${NW}주(${W(P)}→${W(L)}) 시디즈 브랜드 검색 ${qPctTxt(mB.pct)}, 의자 시장(일반 키워드) ${qPctTxt(mM.pct)} → `
+      +(same?'시장 흐름과 비슷하게 움직였어요'
+        :gap>0?`시장보다 <b>${gap.toFixed(1)}%p 선방</b>했어요`
+        :`시장보다 <b>${(-gap).toFixed(1)}%p 더 빠졌어요</b>. 시장 전체보다는 시디즈 관심도 자체가 줄어든 흐름이에요`)});
+  }
+
+  // 시디즈 브랜드 연속 추세
+  const st=qStreak(i=>qGroupChg(sdBrand,i,i-1)?.pct,L),stN=Math.abs(st);
+  if(stN>=3) items.push({tag:'추세',html:`시디즈 브랜드 검색이 <b>${stN}주 연속 ${st>0?'증가':'감소'}</b> 중이에요 (${W(L-stN)} ${qGroupSum(sdBrand,L-stN).toLocaleString()} → ${W(L)} ${qGroupSum(sdBrand,L).toLocaleString()})`});
+
+  // 경쟁 브랜드
+  const rivals=[...new Set(S.filter(s=>s.g1==='브랜드'&&s.g2!=='시디즈').map(s=>s.g2))]
+    .map(g=>({g,m:qGroupChg(S.filter(s=>s.g1==='브랜드'&&s.g2===g),L,P)})).filter(x=>x.m);
+  if(rivals.length&&mB){
+    const strong=rivals.filter(x=>x.m.pct>mB.pct+3).map(x=>x.g),weak=rivals.filter(x=>x.m.pct<mB.pct-3).map(x=>x.g);
+    const note=[strong.length?`시디즈보다 강세: <b>${strong.join(', ')}</b>`:'',weak.length?`시디즈보다 약세: <b>${weak.join(', ')}</b>`:''].filter(Boolean).join(' · ');
+    items.push({tag:'경쟁사',html:`최근 ${NW}주 브랜드 검색 변화 — 시디즈 ${qPctTxt(mB.pct)} · ${rivals.map(x=>`${x.g} ${qPctTxt(x.m.pct,true)}`).join(' · ')}${note?' → '+note:''}`});
+  }
+
+  // 전주 대비 급상승·급하락 (전주 1,000 이상, ±5% 이상, 입력 의심 주는 한 주 건너뛰어 비교)
+  const mv=S.map(s=>{
+    const c=qv(s,L),j=qPrevIdx(s,L);
+    if(c==null||j<L-2) return null;
+    const p=qv(s,j);
+    return p>=1000?{kw:s.kw,c,p,pct:qPct(c,p)}:null;
+  }).filter(x=>x&&Math.abs(x.pct)>=5);
+  const mvTxt=x=>`<b>${x.kw}</b> ${qPctTxt(x.pct)} (${x.p.toLocaleString()}→${x.c.toLocaleString()})${Math.abs(x.pct)>=50?' <span style="color:#D93030">급변 · 입력값 확인 권장</span>':''}`;
+  const ups=mv.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct).slice(0,3);
+  const dns=mv.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct).slice(0,3);
+  if(ups.length) items.push({tag:'급상승',html:`전주 대비 크게 오른 키워드: ${ups.map(mvTxt).join(', ')}`});
+  if(dns.length) items.push({tag:'급하락',html:`전주 대비 크게 줄어든 키워드: ${dns.map(mvTxt).join(', ')}`});
+
+  // 4주 이상 연속 같은 방향
+  const ks=S.map(s=>({kw:s.kw,n:qKwStreak(s,L)}));
+  const kDn=ks.filter(x=>x.n<=-4).sort((a,b)=>a.n-b.n),kUp=ks.filter(x=>x.n>=4).sort((a,b)=>b.n-a.n);
+  if(kDn.length) items.push({tag:'연속 감소',html:`4주 이상 계속 줄어든 키워드: ${kDn.map(x=>`<b>${x.kw}</b> ${-x.n}주`).join(', ')}`});
+  if(kUp.length) items.push({tag:'연속 증가',html:`4주 이상 계속 늘어난 키워드: ${kUp.map(x=>`<b>${x.kw}</b> ${x.n}주`).join(', ')}`});
+
+  // 기록 시작 이후 최고·최저
+  const hi=[],lo=[];
+  S.forEach(s=>{
+    const c=qv(s,L);if(c==null) return;
+    const v=s.vals.map((_,i)=>qv(s,i)).filter(x=>x!=null);
+    if(v.length<5) return;
+    if(c>=Math.max(...v)) hi.push(s.kw); else if(c<=Math.min(...v)) lo.push(s.kw);
+  });
+  if(hi.length) items.push({tag:'최고치',html:`${W(0)} 기록 시작 이후 가장 높아요: <b>${hi.join(', ')}</b>`});
+  if(lo.length) items.push({tag:'최저치',html:`${W(0)} 기록 시작 이후 가장 낮아요: <b>${lo.join(', ')}</b>`});
+
+  // 시디즈 제품 중 선방·부진
+  const pr=sdProd.map(s=>{const a=qv(s,L),b=qv(s,P);return a!=null&&b!=null?{kw:s.kw,pct:qPct(a,b)}:null;})
+    .filter(Boolean).sort((a,b)=>b.pct-a.pct);
+  if(pr.length>=2) items.push({tag:'시디즈 제품',html:`최근 ${NW}주 가장 선방 <b>${pr[0].kw}</b> ${qPctTxt(pr[0].pct)} · 가장 부진 <b>${pr[pr.length-1].kw}</b> ${qPctTxt(pr[pr.length-1].pct)}`});
+
+  // 이번 주 새로 추가된 키워드
+  const nw=S.filter(s=>qv(s,L)!=null&&s.vals.slice(0,L).every((_,i)=>qv(s,i)==null)).map(s=>s.kw);
+  if(nw.length) items.push({tag:'신규',html:`이번 주 새로 추가된 키워드: <b>${nw.join(', ')}</b> · 다음 주부터 증감 비교가 돼요`});
+
+  // 입력 오류 의심 값
+  const bad=[];
+  S.forEach(s=>s.bad.forEach(i=>bad.push(`<b>${s.kw}</b> ${W(i)} ${s.vals[i].toLocaleString()} (앞뒤 주 ${s.vals[i-1].toLocaleString()} · ${s.vals[i+1].toLocaleString()})`)));
+  if(bad.length) items.push({tag:'데이터 점검',warn:true,html:`시트 입력 확인이 필요해 보여요: ${bad.join(', ')} — 그래프에 빨간 테두리 점으로 표시했고, 증감 계산에서는 뺐어요`});
+
+  // 쿼리 = 매주 월요일 기준 최근 한 달 검색수 → 4주 전 값과 비교하면 직전 한 달과 겹치지 않게 비교됨
+  return{sub:`${W(L)} 기록 기준 · 쿼리 = 최근 한 달 검색수 · 전주(${W(L-1)}) · ${NW}주 전(${W(P)}, 직전 한 달) 대비 · 규칙 기반 자동 계산 (AI 미사용)`,kpis,items};
+}
+
+function renderQInsight(rows,dates){
+  const sub=document.getElementById('qisub'),kpi=document.getElementById('qikpi'),list=document.getElementById('qilist');
+  if(!sub) return;
+  const r=qInsights(rows,dates);
+  if(!r){sub.textContent='주차 기록이 2주 이상 쌓이면 증감 인사이트가 자동으로 나와요';kpi.innerHTML='';list.innerHTML='';return;}
+  sub.textContent=r.sub;
+  kpi.innerHTML=r.kpis.map(k=>`<div class="qk"><div class="k-lbl">${k.label}</div><div class="qk-v"${k.color?` style="color:${k.color}"`:''}>${k.val}</div><div class="qk-s">${k.sub}</div></div>`).join('');
+  list.innerHTML=r.items.map(it=>`<div class="qi"><span class="qi-tag${it.warn?' warn':''}">${it.tag}</span><div>${it.html}</div></div>`).join('');
+}
+
 function renderTab3(p3){
   const yr=p3.filter(r=>r.year===selYearQ);
+  // x축 = 값이 기록된 월요일 날짜들
+  const dates=[...new Set(yr.filter(r=>r.query>0).map(r=>r.date))].sort();
+  const labels=dates.map(qLbl);
   const brandRows=yr.filter(r=>r.g1==='브랜드');
   const prodRows=yr.filter(r=>r.g1==='제품명');
   const genRows=yr.filter(r=>r.g1==='일반');
 
-  const dsBrand=buildQDatasets(brandRows,'brand');
-  const dsProd=buildQDatasets(prodRows,'prod');
-  const dsGen=buildQDatasets(genRows,'gen');
+  const dsBrand=buildQDatasets(brandRows,'brand',dates);
+  const dsProd=buildQDatasets(prodRows,'prod',dates);
+  const dsGen=buildQDatasets(genRows,'gen',dates);
 
-  makeQChart('qChart_brand',dsBrand);
-  makeQChart('qChart_prod',dsProd);
-  makeQChart('qChart_gen',dsGen);
+  makeQChart('qChart_brand',dsBrand,labels);
+  makeQChart('qChart_prod',dsProd,labels);
+  makeQChart('qChart_gen',dsGen,labels);
 
   buildLegend(document.getElementById('leg3brand'),'qChart_brand',dsBrand);
   buildLegend(document.getElementById('leg3prod'),'qChart_prod',dsProd);
   buildLegend(document.getElementById('leg3gen'),'qChart_gen',dsGen);
+
+  renderQInsight(yr,dates);
 }
 
 window.onload=()=>{fetchAll();setTimeout(initScoreTrack,500);};
