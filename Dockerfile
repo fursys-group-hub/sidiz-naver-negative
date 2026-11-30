@@ -1,4 +1,4 @@
-FROM nginx:1.25-alpine
+FROM nginx:alpine
 
 COPY index.html /usr/share/nginx/html/index.html
 COPY review.html /usr/share/nginx/html/review.html
