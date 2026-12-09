@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SIDIZ 네이버 대시보드</title>
+<title>시디즈 네이버 부정후기 분석</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,12 +62,6 @@ body{background:var(--bg);min-height:100vh}
 .rtb.off{opacity:.4}
 .ll{width:12px;height:2px;border-radius:1px;flex-shrink:0}
 .la{width:14px;height:8px;border-radius:2px;flex-shrink:0;opacity:.3}
-/* 도넛 - 두께 16 (기존 11 → 1.5배) */
-.donut-cc{display:flex;flex-direction:column;justify-content:space-between}
-.donut-mid{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 0}
-.dinfo{border-top:1px solid #F0F0F0;padding-top:8px;margin-top:4px}
-.drow{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;color:var(--g2)}
-.drow span:last-child{font-weight:600;color:var(--dark)}
 .brow{display:flex;align-items:center;gap:7px;margin-bottom:5px}
 .blbl{font-size:10px;color:var(--g2);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btrack{flex:1;height:6px;background:#F0F0F0;border-radius:99px;overflow:hidden}
@@ -199,23 +193,11 @@ body{background:#D9DEE6;padding:28px}
 .grade-info,.score-filter,.filter-box{background:#F6F7F9;border-color:#ECEEF2;border-radius:14px}
 .ddbtn,.rv-dd-btn{border-radius:99px;background:#fff}
 .excel-btn{border-radius:50%;border:none}
-/* 쿼리 증감 인사이트 */
-.qkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.qk{background:#F6F7F9;border-radius:18px;padding:16px 18px}
-.qk-v{font-size:26px;font-weight:300;letter-spacing:-1px;color:var(--dark);margin:6px 0 7px;line-height:1}
-.qk-s{font-size:11px;color:var(--g2);line-height:1.7}
-.qup{color:var(--gn);font-weight:600}.qdn{color:var(--rd);font-weight:600}.qnt{color:#4B5160;font-weight:600}
-.qlist{display:flex;flex-direction:column}
-.qi{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-top:1px solid #F1F3F6;font-size:12px;color:#4B5160;line-height:1.75;word-break:keep-all}
-.qi b{font-weight:600;color:var(--dark)}
-.qi-tag{flex-shrink:0;width:72px;text-align:center;font-size:10px;font-weight:600;padding:2px 0;border-radius:99px;background:#F1F3F6;color:#4B5160;margin-top:2px}
-.qi-tag.warn{background:#FFF0F0;color:var(--rd)}
 @media(max-width:900px){
   body{padding:10px}.wrap{padding:16px;border-radius:24px}
   .tnav-l{gap:12px}.nb{padding:8px 12px;font-size:12px}
   .page-title{font-size:26px}
   .kgrid6{grid-template-columns:repeat(2,1fr)}.cgrid2,.cgridd{grid-template-columns:1fr}
-  .qkgrid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -225,9 +207,7 @@ body{background:#D9DEE6;padding:28px}
     <div class="tnav-l">
       <div class="brand"><span class="brand-mark">S</span><span>SIDIZ</span></div>
       <nav class="tabs">
-        <button class="nb on" onclick="sw(1)" id="n1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="15.5" y="9" width="3" height="8" rx="1"/></svg><span>네이버 실적</span></button>
-        <button class="nb" onclick="sw(2)" id="n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.4-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M12 8.5v4"/><path d="M12 15.5h.01"/></svg><span>부정 리뷰</span></button>
-        <button class="nb" onclick="sw(3)" id="n3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/><path d="M7.5 12l2-2 1.5 1.5L13.5 9"/></svg><span>N 쿼리수</span></button>
+        <button class="nb on" id="n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.4-4.4A7.5 7.5 0 1 1 20 12z"/><path d="M12 8.5v4"/><path d="M12 15.5h.01"/></svg><span>부정 리뷰</span></button>
       </nav>
     </div>
     <div class="hbtns">
@@ -238,95 +218,12 @@ body{background:#D9DEE6;padding:28px}
   </header>
   <div class="main">
     <div class="hero">
-      <h1 class="page-title" id="ptit">SIDIZ 네이버 실적 대시보드</h1>
-      <div class="page-sub">네이버 스마트스토어 실적 · 리뷰 · 검색 쿼리 현황</div>
-    </div>
-
-    <!-- 탭1 -->
-    <div class="pg on" id="p1">
-      <div class="content">
-        <div class="fblock">
-          <div class="frow"><span class="flbl">연도</span><div id="yr1" style="display:flex;gap:4px"></div></div>
-          <div class="frow"><span class="flbl">월</span><div id="mo1" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
-        </div>
-        <div class="kgrid6" id="k1all"></div>
-
-        <!-- 도넛 + 월실적 -->
-        <div class="cgridd">
-          <div class="cc donut-cc">
-            <div><div class="ctit">연 목표 달성율</div><div class="csub" id="dsub">-</div></div>
-            <div class="donut-mid">
-              <!-- 도넛 두께 16 (1.5배), r=52로 안쪽 공간 유지 -->
-              <svg width="150" height="150" viewBox="0 0 150 150" style="overflow:visible;cursor:pointer" onmouseenter="showDonutHover(true)" onmouseleave="showDonutHover(false)">
-                <defs>
-                  <filter id="dsh"><feDropShadow dx="3" dy="5" stdDeviation="6" flood-color="rgba(0,0,0,0.13)"/></filter>
-                  <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFD66B"/><stop offset="100%" stop-color="#FF8C00" stop-opacity=".85"/>
-                  </linearGradient>
-                </defs>
-                <!-- track: 두께 16 -->
-                <circle cx="75" cy="75" r="52" fill="none" stroke="#E8E8E8" stroke-width="16"/>
-                <!-- progress: 두께 16, 둘레=2π*52≈326.7 -->
-                <circle id="darc" cx="75" cy="75" r="52" fill="none" stroke="url(#dg)" stroke-width="16"
-                  stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
-                  transform="rotate(-90 75 75)" filter="url(#dsh)"/>
-                <text id="dpct" x="75" y="70" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#111" font-family="Inter,sans-serif">-</text>
-                <text x="75" y="87" text-anchor="middle" font-size="9" fill="#AAA" font-family="Inter,sans-serif">Achieved</text>
-              </svg>
-            </div>
-            <div class="dinfo">
-              <div class="drow"><span>YTD 실적</span><span id="dytd">-</span></div>
-              <div class="drow"><span>누적 목표</span><span id="dtgt">-</span></div>
-            </div>
-            <!-- 도넛 hover 패널 -->
-            <div id="donutHover" style="display:none;margin-top:8px;background:#F8F8F8;border-radius:10px;padding:9px 12px;border:1px solid #EBEBEB;font-size:10px;line-height:1.9;color:#555">
-              <div style="font-weight:700;color:#111;margin-bottom:4px">📊 연도별 달성율 비교</div>
-              <div><span style="color:#999" id="dHoverPrevYear">전년</span> 누적 달성율: <strong id="dHoverPrevAch">-</strong></div>
-              <div><span style="color:#111" id="dHoverCurYear">올해</span> 누적 달성율: <strong id="dHoverCurAch" style="color:#B8860B">-</strong></div>
-            </div>
-          </div>
-          <div class="cc">
-            <div class="ctit">월 실적 추이</div>
-            <div class="csub">올해 실적(막대) · 올해 목표(영역) · 전년 실적(점선)</div>
-            <div class="leg">
-              <div class="li"><div class="lr" style="background:#111"></div>올해 실적</div>
-              <div class="li"><div class="la" style="background:#888"></div>올해 목표</div>
-              <div class="li"><div style="width:12px;height:0;border-top:1.5px dashed #999;flex-shrink:0"></div>전년 실적</div>
-            </div>
-            <div style="position:relative;height:155px"><canvas id="c1"></canvas></div>
-            <div style="margin-top:12px;border-top:1px solid #F0F0F0;padding-top:10px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <span style="font-size:10px;font-weight:600;color:#888">📝 월별 메모</span>
-                <button onclick="saveMemo()" id="memoSaveBtn" style="padding:3px 10px;border-radius:7px;border:1px solid #DCDCDC;background:#F8F8F8;font-size:10px;font-weight:600;color:#555;cursor:pointer;font-family:inherit;transition:all .12s" onmouseover="this.style.background='#111';this.style.color='#fff'" onmouseout="this.style.background='#F8F8F8';this.style.color='#555'">저장</button>
-              </div>
-              <textarea id="memoArea" placeholder="월별 주요 행사, 이슈, 프로모션 등을 메모하세요..." style="width:100%;height:72px;border:1px solid #EBEBEB;border-radius:10px;padding:9px 12px;font-size:11px;font-family:inherit;color:#333;resize:none;outline:none;line-height:1.7;background:#FAFAFA" onfocus="this.style.borderColor='#BBB';this.style.background='#fff'" onblur="this.style.borderColor='#EBEBEB';this.style.background='#FAFAFA'"></textarea>
-              <div id="memoSaved" style="font-size:10px;color:#1A8A5A;margin-top:4px;display:none">✓ 저장되었습니다</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 리뷰수 추이 (주차별) -->
-        <div class="cc">
-          <div class="ctit">리뷰수 추이</div><div class="csub" id="rsub">-</div>
-          <div class="leg">
-            <div class="li"><div class="lr" style="background:#111"></div>주차별 총 리뷰</div>
-            <div class="li"><div class="lr" style="background:#FFD66B"></div><span id="rlblSel">선택 월</span></div>
-            <div class="li"><div class="lr" style="background:#D3D6DC"></div><span id="rlblPrev">전년 동주차</span></div>
-          </div>
-          <div style="position:relative;height:175px"><canvas id="c4"></canvas></div>
-        </div>
-
-        <!-- 리뷰 유형 비중 (주차별) -->
-        <div class="cc">
-          <div class="ctit">리뷰 유형 비중</div><div class="csub" id="rtsub">-</div>
-          <div class="leg" id="rtleg"></div>
-          <div style="position:relative;height:175px"><canvas id="c4t"></canvas></div>
-        </div>
-      </div>
+      <h1 class="page-title" id="ptit">시디즈 네이버 부정후기 분석</h1>
+      <div class="page-sub">네이버 스마트스토어 리뷰 · 부정후기 현황</div>
     </div>
 
     <!-- 탭2 -->
-    <div class="pg" id="p2">
+    <div class="pg on" id="p2">
       <div class="content">
         <div class="fblock">
           <div class="frow"><span class="flbl">연도</span><div id="yr2" style="display:flex;gap:4px"></div></div>
@@ -341,6 +238,24 @@ body{background:#D9DEE6;padding:28px}
             <div class="li"><div style="width:14px;height:0;border-top:1.5px dashed #999;flex-shrink:0"></div>전년</div>
           </div>
           <div style="position:relative;height:148px"><canvas id="c4b"></canvas></div>
+        </div>
+
+        <!-- 리뷰수 추이 (주차별) -->
+        <div class="cc">
+          <div class="ctit">리뷰수 추이 (주차별)</div><div class="csub" id="rsub">-</div>
+          <div class="leg">
+            <div class="li"><div class="lr" style="background:#111"></div>주차별 총 리뷰</div>
+            <div class="li"><div class="lr" style="background:#FFD66B"></div><span id="rlblSel">선택 월</span></div>
+            <div class="li"><div class="lr" style="background:#D3D6DC"></div><span id="rlblPrev">전년 동주차</span></div>
+          </div>
+          <div style="position:relative;height:175px"><canvas id="c4"></canvas></div>
+        </div>
+
+        <!-- 리뷰 유형 비중 (주차별) -->
+        <div class="cc">
+          <div class="ctit">리뷰 유형 비중</div><div class="csub" id="rtsub">-</div>
+          <div class="leg" id="rtleg"></div>
+          <div style="position:relative;height:175px"><canvas id="c4t"></canvas></div>
         </div>
         <div class="cgrid2">
           <div class="cc">
@@ -462,54 +377,18 @@ body{background:#D9DEE6;padding:28px}
       </div>
     </div>
 
-    <!-- 탭3: N쿼리수 -->
-    <div class="pg" id="p3">
-      <div class="content">
-        <div class="fblock">
-          <div class="frow"><span class="flbl">연도</span><div id="yr3" style="display:flex;gap:4px"></div></div>
-        </div>
-        <!-- 쿼리 증감 인사이트 (규칙 기반 자동 계산, AI 호출 없음) -->
-        <div class="cc">
-          <div class="ctit">쿼리 증감 인사이트</div><div class="csub" id="qisub">-</div>
-          <div class="qkgrid" id="qikpi"></div>
-          <div class="qlist" id="qilist"></div>
-        </div>
-        <div class="cc" style="margin-bottom:16px">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-            <div><div class="ctit">브랜드 키워드</div><div class="csub">주차별 · 매주 월요일 기준 최근 한 달 검색수 · 구분2 기준 색상 통일 · G열(PC+MO) 합산 기준 · 빨간 테두리 점 = 입력 확인 필요</div></div>
-            <div id="leg3brand" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:560px"></div>
-          </div>
-          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_brand" role="img" aria-label="브랜드 키워드 주차별 쿼리수 추이"></canvas></div>
-        </div>
-        <div class="cc" style="margin-bottom:16px">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-            <div><div class="ctit">제품명 키워드</div><div class="csub">주차별 · 매주 월요일 기준 최근 한 달 검색수 · 구분2 기준 색상 통일 · G열(PC+MO) 합산 기준 · 빨간 테두리 점 = 입력 확인 필요</div></div>
-            <div id="leg3prod" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:560px"></div>
-          </div>
-          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_prod" role="img" aria-label="제품명 키워드 주차별 쿼리수 추이"></canvas></div>
-        </div>
-        <div class="cc" style="margin-bottom:16px">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-            <div><div class="ctit">일반 키워드</div><div class="csub">주차별 · 매주 월요일 기준 최근 한 달 검색수 · 키워드별 고유 색상 · G열(PC+MO) 합산 기준 · 빨간 테두리 점 = 입력 확인 필요</div></div>
-            <div id="leg3gen" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:560px"></div>
-          </div>
-          <div style="position:relative;width:100%;height:240px"><canvas id="qChart_gen" role="img" aria-label="일반 키워드 주차별 쿼리수 추이"></canvas></div>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 
 <script>
 const API='https://script.google.com/macros/s/AKfycbznkgGbPy4HRNXpx73yMzmZlbQScriTcHjWKo5j9pxdCkMCu6X1F8ABIz0tuKT-N_4OUA/exec';
-const GID1='543240057',GID2='1006983265',GID3='441690341';
+const GID1='543240057',GID2='1006983265'; // GID1 = N월실적(월 리뷰수), GID2 = 부정리뷰
 const GID4='1427547409',WEEK_YEAR=2026; // 주차별 리뷰수 시트 (연도 칸이 비어 있으면 2026년으로 간주)
 const Y='#FFD66B';
 const CHART_COLORS=['#4A90D9','#D93030','#1A8A5A','#A07000','#8B5CF6','#06B6D4','#F97316','#EC4899','#6366F1','#14B8A6'];
 const _now=new Date();
 const _prevM=_now.getMonth()===0?12:_now.getMonth();
-let raw1=[],raw2=[],raw3=[],raw4=[],selYear=_now.getFullYear(),selMonth=_prevM,charts={};
-let qCharts={},selYearQ=_now.getFullYear();
+let raw1=[],raw2=[],raw4=[],selYear=_now.getFullYear(),selMonth=_prevM,charts={};
 let selC7Prods=[],selRvProds=[],_curMReviews=[],_allYearReviews=[],_scoreMin=0;
 let _fullYear=false,_ratingMin=1; // 올해 전체보기
 let selRatingBtns=new Set([1,2,3]); // 평점 버튼 필터
@@ -602,17 +481,15 @@ Chart.register(labelPlugin);
 async function fetchAll(){
   document.getElementById('last-updated').textContent='데이터 동기화 중...';
   try{
-    const[j1,j2,j3,j4,jm]=await Promise.all([
+    const[j1,j2,j4,jm]=await Promise.all([
       fetch(`${API}?gid=${GID1}`).then(r=>r.json()),
       fetch(`${API}?gid=${GID2}`).then(r=>r.json()),
-      fetch(`${API}?gid=${GID3}`).then(r=>r.json()),
       fetch(`${API}?gid=${GID4}`).then(r=>r.json()).catch(()=>({data:[]})),
       postAPI({action:'getMemos'}).catch(()=>({ok:false})),
     ]);
-    raw1=j1.data||[];raw2=j2.data||[];raw3=j3.data||[];raw4=j4.data||[];
+    raw1=j1.data||[];raw2=j2.data||[];raw4=j4.data||[];
     if(jm.ok&&jm.data){
       _reviewMemos=jm.data.review||{};
-      window._monthlyMemos=jm.data.monthly||{};
     }
     document.getElementById('last-updated').textContent='Last Updated: '+new Date().toLocaleTimeString();
     render();
@@ -686,13 +563,12 @@ function scoreLevel(s){
 
 // ===== 렌더 =====
 function render(){
-  const p1=parseTab1(),p2=parseTab2(),p3=parseTab3();
+  const p1=parseTab1(),p2=parseTab2();
   const yrs=[...new Set([...p1.map(r=>r.year),...p2.map(r=>r.year)])].filter(y=>y>=2025).sort();
   if(!yrs.includes(selYear)&&yrs.length) selYear=Math.max(...yrs);
   const p1Yrs=new Set(p1.map(r=>r.year));
-  const p1Mos=new Set(p1.filter(r=>r.year===selYear&&(r.ERP>0||r.buyers>0||r.reviews>0)).map(r=>r.month));
   const p2Mos=new Set(p2.filter(r=>r.year===selYear).map(r=>r.month));
-  [1,2].forEach(t=>{
+  [2].forEach(t=>{
     const ye=document.getElementById(`yr${t}`);if(!ye)return;
     ye.innerHTML='';
     yrs.forEach(y=>{
@@ -702,111 +578,19 @@ function render(){
     });
     const me=document.getElementById(`mo${t}`);if(!me)return;
     me.innerHTML='';
-    const moSet=t===1?p1Mos:p2Mos;
+    const moSet=p2Mos;
     for(let m=1;m<=12;m++){
       const b=document.createElement('button');
       b.className='fp'+(moSet.has(m)?' has-data':'')+(selMonth===m?' yon':'');
       b.textContent=m+'월';b.onclick=()=>{selMonth=(selMonth===m?null:m);render();};me.appendChild(b);
     }
   });
-  // 탭3 연도 버튼
-  const qYrs=[...new Set(p3.map(r=>r.year))].sort();
-  if(!qYrs.includes(selYearQ)&&qYrs.length) selYearQ=Math.max(...qYrs);
-  const ye3=document.getElementById('yr3');
-  if(ye3){
-    ye3.innerHTML='';
-    qYrs.forEach(y=>{
-      const b=document.createElement('button');
-      b.className='fp has-data'+(selYearQ===y?' on':'');
-      b.textContent=y+'년';b.onclick=()=>{selYearQ=y;renderTab3(p3);};ye3.appendChild(b);
-    });
-  }
-  renderTab1(p1);
   renderTab2(p2,p1);
-  renderTab3(p3);
+  renderWeeklyReviews();
 }
 
-// ===== 탭1 =====
-function renderTab1(p1){
-  const cur=p1.filter(r=>r.year===selYear);
-  const prev=p1.filter(r=>r.year===selYear-1);
-  const curR=cur.filter(r=>r.ERP>0);
-  const activeM=selMonth||(curR.length?Math.max(...curR.map(r=>r.month)):1);
-  const ytdERP=curR.filter(r=>r.month<=activeM).reduce((s,r)=>s+r.ERP,0);
-  const ytdTgt=cur.filter(r=>r.month<=activeM).reduce((s,r)=>s+r.target,0);
-  const ytdAch=ytdTgt>0?(ytdERP/ytdTgt)*100:0;
-  const kc=(l,v,s,hl='')=>`<div class="kc${hl}"><div class="k-lbl">${l}</div><div class="k-val">${v}</div><div class="k-sub">${s}</div></div>`;
-  const mRow=cur.find(r=>r.month===activeM);
-  const mERP=mRow?.ERP||0,mTgt=mRow?.target||0;
-  const mAch=mTgt>0?(mERP/mTgt)*100:(mRow?.achieve||0);
-  document.getElementById('k1all').innerHTML=
-    kc(`연 누적 목표(~${activeM}월)`,f억(ytdTgt),`${selYear}년 ${activeM}월까지`)+
-    kc(`연 누적 매출(~${activeM}월)`,f억(ytdERP),'ERP 기준')+
-    kc('연 누적 달성율',ytdAch.toFixed(1)+'%','누적 목표 대비',' hl')+
-    kc(`${activeM}월 목표`,f억(mTgt),'월 목표')+
-    kc(`${activeM}월 매출`,f억(mERP),'ERP 기준')+
-    kc(`${activeM}월 달성율`,mAch.toFixed(1)+'%','월 목표 대비',' hl');
-
-  // 도넛 (둘레=326.7)
-  document.getElementById('dpct').textContent=ytdAch.toFixed(1)+'%';
-  document.getElementById('darc').style.strokeDashoffset=326.7*(1-Math.min(ytdAch,100)/100);
-  document.getElementById('dytd').textContent=f억(ytdERP);
-  document.getElementById('dtgt').textContent=f억(ytdTgt);
-  document.getElementById('dsub').textContent=`${selYear}년 ~${activeM}월 누적`;
-  // 전년 달성율 계산 (hover용)
-  const prevCurR=prev.filter(r=>r.ERP>0);
-  const prevYtdERP=prevCurR.filter(r=>r.month<=activeM).reduce((s,r)=>s+r.ERP,0);
-  const prevYtdTgt=prev.filter(r=>r.month<=activeM).reduce((s,r)=>s+r.target,0);
-  const prevYtdAch=prevYtdTgt>0?(prevYtdERP/prevYtdTgt)*100:0;
-  window._donutPrevAch=prevYtdAch; window._donutCurAch=ytdAch;
-  window._donutPrevYear=selYear-1; window._donutCurYear=selYear; window._donutM=activeM;
-  document.getElementById('dHoverPrevYear').textContent=`${selYear-1}년 ~${activeM}월`;
-  document.getElementById('dHoverCurYear').textContent=`${selYear}년 ~${activeM}월`;
-  document.getElementById('dHoverPrevAch').textContent=prevYtdAch.toFixed(1)+'%';
-  document.getElementById('dHoverCurAch').textContent=ytdAch.toFixed(1)+'%';
-
-  const ml=Array.from({length:12},(_,i)=>(i+1)+'월');
-  const erpD=ml.map((_,i)=>curR.find(x=>x.month===i+1)?.ERP||null);
-  const tgtD=ml.map((_,i)=>cur.find(x=>x.month===i+1)?.target||null);
-  const achD=ml.map((_,i)=>{
-    const r=curR.find(x=>x.month===i+1);if(!r)return null;
-    const t=cur.find(x=>x.month===i+1)?.target||0;
-    return t>0?parseFloat((r.ERP/t*100).toFixed(1)):null;
-  });
-
-  // c1
-  const prevERPD=ml.map((_,i)=>{
-    const cRow=cur.find(x=>x.month===i+1);
-    if(cRow?.prevERP) return cRow.prevERP;
-    return prev.find(x=>x.month===i+1)?.ERP||null;
-  });
-  mkC('c1',{type:'bar',data:{labels:ml,datasets:[
-    {label:'올해 목표',data:tgtD,type:'line',order:3,fill:true,tension:0.4,
-     borderColor:'rgba(150,150,150,0.35)',borderWidth:1,pointRadius:0,
-     backgroundColor:ctx=>makeGrad(ctx,150,150,150,0.18,0.01),yAxisID:'y'},
-    {label:'전년 실적',data:prevERPD,type:'line',order:2,fill:false,tension:0.4,
-     borderColor:'#999',borderWidth:1.5,borderDash:[5,4],pointRadius:0,yAxisID:'y'},
-    {label:'올해 실적',data:erpD,type:'bar',order:1,backgroundColor:'#111',borderRadius:5,
-     barPercentage:0.5,yAxisID:'y',_showLabel:true,_fmt:v=>v?f억(v):''},
-  ]},options:{...bO,
-    plugins:{...bO.plugins,tooltip:{
-      backgroundColor:'rgba(17,17,17,0.88)',titleFont:{size:10,family:'Inter'},bodyFont:{size:10,family:'Inter'},cornerRadius:8,padding:8,
-      mode:'index',intersect:false,
-      filter(item){return item.raw!==null&&item.raw!==undefined;},
-      callbacks:{label(ctx){
-        const v=ctx.raw,l=ctx.dataset.label;
-        if(v===null||v===undefined) return null;
-        if(l==='올해 목표') return ` 목표: ${f억(v)}`;
-        if(l==='올해 실적') return ` 실적: ${f억(v)}`;
-        if(l==='전년 실적') return ` 전년: ${f억(v)}`;
-        return ` ${l}: ${v}`;
-      }}
-    }},
-    scales:{
-    x:{grid:{display:false},ticks:{font:{size:9,family:'Inter'},color:'#AAA'},border:{display:false}},
-    y:{grid:{color:'rgba(0,0,0,0.03)'},ticks:{font:{size:9,family:'Inter'},color:'#AAA'},border:{display:false},position:'left'},
-  }}});
-
+// ===== 주차별 리뷰 (부정 리뷰 탭) =====
+function renderWeeklyReviews(){
   // c4: 리뷰수 (주차별 막대, 선택 월 강조, 전년 동주차는 뒤에 회색 그림자 막대)
   const allWk=parseWeekly();
   const wk=allWk.filter(w=>w.year===selYear);
@@ -845,9 +629,6 @@ function renderTab1(p1){
 
   rtWk=wk;
   drawReviewTypes();
-
-  // 메모 불러오기 (월/연도 변경 시마다)
-  loadMemo();
 }
 
 // c4t: 리뷰 유형 비중 (주차별 100% 누적 막대, 범례 클릭 시 해당 유형만 강조)
@@ -1401,14 +1182,6 @@ function downloadExcel(){
   XLSX.writeFile(wb,`SIDIZ_부정리뷰_${selYear}년${_fullYear?'전체':(selMonth||'전체')}월.xlsx`);
 }
 
-function sw(t){
-  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
-  document.getElementById('p'+t).classList.add('on');
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
-  document.getElementById('n'+t).classList.add('on');
-  document.getElementById('ptit').textContent=t===1?'SIDIZ 네이버 실적 대시보드':t===2?'SIDIZ 부정 리뷰 대시보드':'SIDIZ N쿼리수 대시보드';
-}
-
 function renderTop10(curM, activeM){
   // 제품별 건수 집계 후 TOP10
   const cnt={};
@@ -1423,424 +1196,6 @@ function renderTop10(curM, activeM){
       <div class="top10-content" style="flex:1"></div>
       <div class="top10-score">${cnt}건</div>
     </div>`).join('');
-}
-
-function showDonutHover(show){
-  const el=document.getElementById('donutHover');
-  if(el) el.style.display=show?'block':'none';
-}
-
-// ===== 메모 - Google Sheets 연동 =====
-async function saveMemo(){
-  const v=document.getElementById('memoArea')?.value||'';
-  try{
-    await postAPI({action:'saveMemo',year:selYear,month:selMonth||'all',text:v});
-    if(!window._monthlyMemos) window._monthlyMemos={};
-    window._monthlyMemos[`${selYear}_${selMonth||'all'}`]=v;
-    const msg=document.getElementById('memoSaved');
-    if(msg){msg.style.display='block';setTimeout(()=>msg.style.display='none',2000);}
-  }catch(e){
-    console.error('메모 저장 실패',e);
-    // fallback: localStorage
-    try{localStorage.setItem(`sidiz_memo_${selYear}_${selMonth||'all'}`,v);}catch(ex){}
-    const msg=document.getElementById('memoSaved');
-    if(msg){msg.style.display='block';setTimeout(()=>msg.style.display='none',2000);}
-  }
-}
-
-function loadMemo(){
-  const el=document.getElementById('memoArea');if(!el)return;
-  const key=`${selYear}_${selMonth||'all'}`;
-  const v=(window._monthlyMemos&&window._monthlyMemos[key])||'';
-  el.value=v||'';
-}
-
-// ===== 탭3: N쿼리수 =====
-function parseTab3(){
-  if(!raw3||!raw3.length){console.warn('[Tab3] raw3 비어있음');return[];}
-  console.log('[Tab3] raw3 샘플:', raw3[0], '총 rows:', raw3.length);
-  return raw3.map(r=>{
-    const d=String(r['날짜']||'').trim();
-    // 2026.01.01 / 2026-01-01 / 2026/01/01 모두 대응
-    const p=d.split(/[.\-\/]/);
-    if(!p[0]||!p[1]) return null;
-    const year=parseInt(p[0]),month=parseInt(p[1]),day=parseInt(p[2])||1;
-    if(!year||!month) return null;
-    // 시트는 매주 월요일 기록 → 기록 날짜 = 주차
-    const date=`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-    const g1=String(r['구분1']||'').trim();
-    const g2=String(r['구분2']||'').trim();
-    const kw=String(r['키워드명']||'').trim();
-    if(!kw) return null;
-    // G열(쿼리) — 컬럼명 여러 경우 + 인덱스 fallback
-    const vals=Object.values(r);
-    const rawQ=r['쿼리']??r['QUERY']??r['query']??r['G']??vals[6]??0;
-    const query=parseInt(String(rawQ).replace(/,/g,''))||0;
-    return{year,month,date,g1,g2,kw,query};
-  }).filter(Boolean);
-}
-
-// ===== 탭3: 주차별 시리즈 =====
-const qLbl=d=>`${parseInt(d.slice(5,7))}/${parseInt(d.slice(8,10))}`;
-
-// 키워드별 주차 값 (0/빈칸 = 미기록 → null)
-function qSeries(rows,dates){
-  const m={};
-  rows.forEach(r=>{
-    if(!m[r.kw]) m[r.kw]={kw:r.kw,g1:r.g1,g2:r.g2,byDate:{}};
-    if(r.query>0) m[r.kw].byDate[r.date]=r.query;
-  });
-  Object.values(m).forEach(s=>{
-    s.vals=dates.map(d=>s.byDate[d]??null);
-    s.bad=qOutliers(s.vals);
-  });
-  return m;
-}
-
-// 한 주만 앞뒤 주와 동떨어졌다가 돌아온 값 = 입력 오류 의심 (그래프에 표시, 증감 계산에서는 제외)
-function qOutliers(v){
-  const bad=new Set();
-  for(let i=1;i<v.length-1;i++){
-    const a=v[i-1],x=v[i],b=v[i+1];
-    if(a==null||x==null||b==null) continue;
-    const r1=x/a,r2=x/b;
-    if(Math.abs(a/b-1)<0.2&&((r1>1.5&&r2>1.5)||(r1<0.67&&r2<0.67))) bad.add(i);
-  }
-  return bad;
-}
-const qv=(s,i)=>s.bad.has(i)?null:s.vals[i];
-function qPrevIdx(s,i){for(let j=i-1;j>=0;j--) if(qv(s,j)!=null) return j;return -1;}
-const qPct=(cur,prev)=>prev?(cur/prev-1)*100:null;
-const qPctTxt=(p,neutral)=>p==null?'-':`<span class="${neutral?'qnt':p>=0?'qup':'qdn'}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}%</span>`;
-
-// 묶음 합계 증감 — 두 주 모두 값이 있는 키워드끼리만 비교 (신규 키워드로 부풀지 않게)
-function qGroupChg(list,i,j){
-  let cur=0,prev=0;
-  list.forEach(s=>{const a=qv(s,i),b=qv(s,j);if(a!=null&&b!=null){cur+=a;prev+=b;}});
-  return prev?{cur,prev,pct:qPct(cur,prev)}:null;
-}
-const qGroupSum=(list,i)=>list.reduce((t,s)=>t+(qv(s,i)||0),0);
-
-// 마지막 주부터 거꾸로 같은 방향으로 몇 주 연속 움직였는지 (+상승 / -하락)
-function qStreak(chgAt,L){
-  let n=0,dir=0;
-  for(let i=L;i>=1;i--){
-    const c=chgAt(i);
-    if(c==null||c===0) break;
-    const d=c>0?1:-1;
-    if(dir&&d!==dir) break;
-    dir=d;n++;
-  }
-  return n*dir;
-}
-function qKwStreak(s,L){
-  if(qv(s,L)==null) return 0;
-  const pts=s.vals.map((_,i)=>i).filter(i=>qv(s,i)!=null);
-  let n=0,dir=0;
-  for(let k=pts.length-1;k>=1;k--){
-    const c=qv(s,pts[k])-qv(s,pts[k-1]);
-    if(c===0) break;
-    const d=c>0?1:-1;
-    if(dir&&d!==dir) break;
-    dir=d;n++;
-  }
-  return n*dir;
-}
-
-const Q_BRAND_COLORS={
-  '시디즈':['#1A1A1A','#444444','#666666','#888888','#AAAAAA'],
-  '허먼밀러':['#2979FF','#64B5F6','#90CAF9','#BBDEFB'],
-  '이케아':['#D81B60','#F06292','#F48FB1'],
-  '듀오백':['#E65100','#FF8A65'],
-  '시디즈의자':['#333333'],
-};
-const Q_GEN_COLORS=['#E53935','#8E24AA','#1E88E5','#00897B','#F4511E','#6D4C41','#3949AB','#00ACC1','#43A047','#FB8C00','#D81B60','#5E35B1','#00838F','#558B2F'];
-const Q_DASHES=[[],[5,3],[2,2],[6,2],[5,2,2,2],[8,3],[3,3],[6,2,2,2],[7,2],[2,4],[6,4],[3,2,3],[4,4],[8,4]];
-const Q_HIDE_DEFAULT=['이케아']; // 검색량이 다른 키워드보다 10배 이상 커서 기본 숨김 (범례에서 켤 수 있음)
-
-function getBrandColor(g2,idx){
-  const pal=Q_BRAND_COLORS[g2];
-  if(pal) return{color:pal[idx%pal.length],dash:idx===0?[]:[5,3]};
-  const fallbacks=['#607D8B','#78909C','#90A4AE'];
-  return{color:fallbacks[idx%fallbacks.length],dash:idx===0?[]:[5,3]};
-}
-
-function buildQDatasets(rows,type,dates){
-  const keyMap=qSeries(rows,dates);
-  const keys=Object.keys(keyMap);
-  const g2Groups={};
-  keys.forEach(k=>{
-    const g=keyMap[k].g2;
-    if(!g2Groups[g]) g2Groups[g]=[];
-    g2Groups[g].push(k);
-  });
-  return keys.map((k,ki)=>{
-    const entry=keyMap[k];
-    let color,dash;
-    if(type==='gen'){
-      color=Q_GEN_COLORS[ki%Q_GEN_COLORS.length];
-      dash=Q_DASHES[ki%Q_DASHES.length];
-    } else {
-      const g2=entry.g2;
-      const idxInG2=g2Groups[g2].indexOf(k);
-      const cd=getBrandColor(g2,idxInG2);
-      color=cd.color;dash=cd.dash;
-    }
-    const data=entry.vals,bad=entry.bad;
-    return{label:k,g2:entry.g2,data,borderColor:color,backgroundColor:'transparent',
-      borderWidth:2,borderDash:dash,spanGaps:true,
-      pointRadius:data.map((_,i)=>bad.has(i)?5:2),pointHoverRadius:5,
-      pointBackgroundColor:data.map((_,i)=>bad.has(i)?'#fff':color),
-      pointBorderColor:data.map((_,i)=>bad.has(i)?'#D93030':color),
-      pointBorderWidth:data.map((_,i)=>bad.has(i)?2:1),
-      tension:0.35,hidden:Q_HIDE_DEFAULT.includes(k),_color:color,_bad:bad};
-  });
-}
-
-function buildLegend(legEl,chartId,datasets){
-  legEl.innerHTML='';
-  const allBtn=document.createElement('button');
-  allBtn.className='rating-pill on';
-  allBtn.style.cssText='font-size:10px;padding:3px 10px';
-  allBtn.textContent='전체';
-  allBtn.dataset.role='all';
-  legEl.appendChild(allBtn);
-
-  const hidden={};
-  datasets.forEach((ds,i)=>{
-    hidden[ds.label]=!!ds.hidden;
-    const btn=document.createElement('button');
-    btn.className='rating-pill'+(ds.hidden?'':' on');
-    btn.style.cssText=`font-size:10px;padding:3px 10px;display:flex;align-items:center;gap:4px;opacity:${ds.hidden?'0.35':'1'}`;
-    btn.innerHTML=`<span style="width:7px;height:7px;border-radius:50%;background:${ds._color};flex-shrink:0;display:inline-block"></span>${ds.label}`;
-    btn.dataset.key=ds.label;
-    legEl.appendChild(btn);
-  });
-  // 기본 숨김 키워드가 있으면 '전체'도 꺼진 상태로 시작
-  if(datasets.some(ds=>ds.hidden)){allBtn.classList.remove('on');allBtn.style.opacity='0.35';}
-
-  // 연도 바꿀 때마다 다시 그려지므로 리스너가 쌓이지 않게 onclick으로 교체
-  legEl.onclick=e=>{
-    const btn=e.target.closest('[data-role],[data-key]');
-    if(!btn) return;
-    const chart=qCharts[chartId];
-    if(!chart) return;
-    if(btn.dataset.role==='all'){
-      const allOn=datasets.every(ds=>!hidden[ds.label]);
-      datasets.forEach((ds,i)=>{
-        hidden[ds.label]=allOn;
-        chart.data.datasets[i].hidden=allOn;
-        legEl.querySelectorAll('[data-key]')[i].classList.toggle('on',!allOn);
-        legEl.querySelectorAll('[data-key]')[i].style.opacity=allOn?'0.35':'1';
-      });
-      allBtn.classList.toggle('on',!allOn);
-      allBtn.style.opacity=allOn?'0.35':'1';
-    } else {
-      const k=btn.dataset.key;
-      const idx=datasets.findIndex(d=>d.label===k);
-      hidden[k]=!hidden[k];
-      chart.data.datasets[idx].hidden=hidden[k];
-      btn.classList.toggle('on',!hidden[k]);
-      btn.style.opacity=hidden[k]?'0.35':'1';
-      const allOn=datasets.every(ds=>!hidden[ds.label]);
-      allBtn.classList.toggle('on',allOn);
-      allBtn.style.opacity=allOn?'1':'0.35';
-    }
-    chart.update();
-  };
-}
-
-function makeQChart(canvasId,datasets,labels){
-  if(qCharts[canvasId]){qCharts[canvasId].destroy();delete qCharts[canvasId];}
-  const canvas=document.getElementById(canvasId);
-  if(!canvas) return;
-  const chart=new Chart(canvas,{
-    type:'line',
-    data:{labels,datasets},
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      interaction:{mode:'index',intersect:false},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          enabled:false,
-          external(ctx){
-            let ttEl=document.getElementById('qtt');
-            if(!ttEl){
-              ttEl=document.createElement('div');
-              ttEl.id='qtt';
-              ttEl.style.cssText='position:absolute;background:#fff;border:1px solid #E8E8E8;border-radius:8px;padding:10px 14px;font-size:11px;pointer-events:none;opacity:0;transition:opacity .1s;z-index:999;min-width:180px;color:#333;box-shadow:0 2px 8px rgba(0,0,0,.08)';
-              document.body.appendChild(ttEl);
-            }
-            const {chart,tooltip}=ctx;
-            if(tooltip.opacity===0){ttEl.style.opacity='0';return;}
-            const items=tooltip.dataPoints||[];
-            const wk=items[0]?.label||'';
-            const visible=items.filter(i=>!chart.data.datasets[i.datasetIndex].hidden);
-            // 쿼리 높은 순 정렬
-            visible.sort((a,b)=>b.parsed.y-a.parsed.y);
-            const total=visible.reduce((s,i)=>s+i.parsed.y,0);
-            let html=`<div style="font-size:12px;font-weight:500;color:#111;margin-bottom:6px;border-bottom:1px solid #F0F0F0;padding-bottom:4px">${wk} 기록</div>`;
-            visible.forEach(i=>{
-              const ds=chart.data.datasets[i.datasetIndex],col=ds.borderColor;
-              // 전주 대비 (입력 의심 값은 건너뛰고 직전 정상 값과 비교)
-              let chg='';
-              if(ds._bad.has(i.dataIndex)) chg='<span style="color:#D93030">입력 확인</span>';
-              else{
-                let j=i.dataIndex-1;
-                while(j>=0&&(ds.data[j]==null||ds._bad.has(j))) j--;
-                if(j>=0) chg=qPctTxt(qPct(i.parsed.y,ds.data[j]));
-              }
-              html+=`<div style="display:flex;justify-content:space-between;gap:16px;line-height:1.9"><span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:${col};flex-shrink:0;display:inline-block"></span>${i.dataset.label}</span><span>${i.parsed.y.toLocaleString()} <span style="display:inline-block;min-width:58px;text-align:right;font-size:10px">${chg}</span></span></div>`;
-            });
-            html+=`<div style="display:flex;justify-content:space-between;gap:16px;font-weight:500;color:#111;border-top:1px solid #F0F0F0;margin-top:4px;padding-top:4px"><span>합계</span><span>${total.toLocaleString()}</span></div>`;
-            ttEl.innerHTML=html;
-            const rect=canvas.getBoundingClientRect();
-            const sy=window.scrollY||document.documentElement.scrollTop;
-            let left=rect.left+tooltip.caretX+14;
-            if(left+280>window.innerWidth) left=rect.left+tooltip.caretX-294;
-            ttEl.style.left=left+'px';
-            ttEl.style.top=(rect.top+sy+tooltip.caretY-20)+'px';
-            ttEl.style.opacity='1';
-          }
-        }
-      },
-      scales:{
-        x:{grid:{color:'rgba(128,128,128,.07)'},ticks:{font:{size:11},color:'#888',autoSkip:true,maxRotation:0}},
-        y:{grid:{color:'rgba(128,128,128,.07)'},ticks:{font:{size:11},color:'#888',callback:v=>v.toLocaleString()}}
-      }
-    }
-  });
-  qCharts[canvasId]=chart;
-  return chart;
-}
-
-// ===== 탭3: 쿼리 증감 인사이트 (규칙 기반 자동 계산 — AI 호출 없음) =====
-function qInsights(rows,dates){
-  const L=dates.length-1;
-  if(L<1) return null;
-  const S=Object.values(qSeries(rows,dates)),P=Math.max(0,L-4),NW=L-P;
-  const W=i=>qLbl(dates[i]);
-  const sdBrand=S.filter(s=>s.g1==='브랜드'&&s.g2==='시디즈');
-  const sdProd=S.filter(s=>s.g1==='제품명'&&s.g2==='시디즈');
-  const market=S.filter(s=>s.g1==='일반');
-  const kpis=[],items=[];
-
-  const tile=(label,list)=>{
-    const w=qGroupChg(list,L,L-1),m=qGroupChg(list,L,P);
-    kpis.push({label,val:qGroupSum(list,L).toLocaleString(),
-      sub:`전주 대비 ${qPctTxt(w?.pct)}<br>${NW}주 전 대비 ${qPctTxt(m?.pct)}`});
-    return m;
-  };
-  const mB=tile('시디즈 브랜드 검색',sdBrand);
-  tile('시디즈 제품명 검색',sdProd);
-  const mM=tile('의자 시장 (일반 키워드)',market);
-
-  // 시장 대비: 시장 전체가 빠진 건지, 시디즈만 빠진 건지
-  if(mB&&mM){
-    const gap=mB.pct-mM.pct,same=Math.abs(gap)<3;
-    kpis.push({label:`시장 대비 시디즈 (${NW}주)`,val:`${gap>=0?'+':''}${gap.toFixed(1)}%p`,
-      color:same?'':gap>0?'var(--gn)':'var(--rd)',
-      sub:same?'시장과 비슷하게 움직였어요':gap>0?'시장보다 선방했어요':'시장보다 더 빠졌어요'});
-    items.push({tag:'시장 대비',html:`최근 ${NW}주(${W(P)}→${W(L)}) 시디즈 브랜드 검색 ${qPctTxt(mB.pct)}, 의자 시장(일반 키워드) ${qPctTxt(mM.pct)} → `
-      +(same?'시장 흐름과 비슷하게 움직였어요'
-        :gap>0?`시장보다 <b>${gap.toFixed(1)}%p 선방</b>했어요`
-        :`시장보다 <b>${(-gap).toFixed(1)}%p 더 빠졌어요</b>. 시장 전체보다는 시디즈 관심도 자체가 줄어든 흐름이에요`)});
-  }
-
-  // 시디즈 브랜드 연속 추세
-  const st=qStreak(i=>qGroupChg(sdBrand,i,i-1)?.pct,L),stN=Math.abs(st);
-  if(stN>=3) items.push({tag:'추세',html:`시디즈 브랜드 검색이 <b>${stN}주 연속 ${st>0?'증가':'감소'}</b> 중이에요 (${W(L-stN)} ${qGroupSum(sdBrand,L-stN).toLocaleString()} → ${W(L)} ${qGroupSum(sdBrand,L).toLocaleString()})`});
-
-  // 경쟁 브랜드
-  const rivals=[...new Set(S.filter(s=>s.g1==='브랜드'&&s.g2!=='시디즈').map(s=>s.g2))]
-    .map(g=>({g,m:qGroupChg(S.filter(s=>s.g1==='브랜드'&&s.g2===g),L,P)})).filter(x=>x.m);
-  if(rivals.length&&mB){
-    const strong=rivals.filter(x=>x.m.pct>mB.pct+3).map(x=>x.g),weak=rivals.filter(x=>x.m.pct<mB.pct-3).map(x=>x.g);
-    const note=[strong.length?`시디즈보다 강세: <b>${strong.join(', ')}</b>`:'',weak.length?`시디즈보다 약세: <b>${weak.join(', ')}</b>`:''].filter(Boolean).join(' · ');
-    items.push({tag:'경쟁사',html:`최근 ${NW}주 브랜드 검색 변화 — 시디즈 ${qPctTxt(mB.pct)} · ${rivals.map(x=>`${x.g} ${qPctTxt(x.m.pct,true)}`).join(' · ')}${note?' → '+note:''}`});
-  }
-
-  // 전주 대비 급상승·급하락 (전주 1,000 이상, ±5% 이상, 입력 의심 주는 한 주 건너뛰어 비교)
-  const mv=S.map(s=>{
-    const c=qv(s,L),j=qPrevIdx(s,L);
-    if(c==null||j<L-2) return null;
-    const p=qv(s,j);
-    return p>=1000?{kw:s.kw,c,p,pct:qPct(c,p)}:null;
-  }).filter(x=>x&&Math.abs(x.pct)>=5);
-  const mvTxt=x=>`<b>${x.kw}</b> ${qPctTxt(x.pct)} (${x.p.toLocaleString()}→${x.c.toLocaleString()})${Math.abs(x.pct)>=50?' <span style="color:#D93030">급변 · 입력값 확인 권장</span>':''}`;
-  const ups=mv.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct).slice(0,3);
-  const dns=mv.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct).slice(0,3);
-  if(ups.length) items.push({tag:'급상승',html:`전주 대비 크게 오른 키워드: ${ups.map(mvTxt).join(', ')}`});
-  if(dns.length) items.push({tag:'급하락',html:`전주 대비 크게 줄어든 키워드: ${dns.map(mvTxt).join(', ')}`});
-
-  // 4주 이상 연속 같은 방향
-  const ks=S.map(s=>({kw:s.kw,n:qKwStreak(s,L)}));
-  const kDn=ks.filter(x=>x.n<=-4).sort((a,b)=>a.n-b.n),kUp=ks.filter(x=>x.n>=4).sort((a,b)=>b.n-a.n);
-  if(kDn.length) items.push({tag:'연속 감소',html:`4주 이상 계속 줄어든 키워드: ${kDn.map(x=>`<b>${x.kw}</b> ${-x.n}주`).join(', ')}`});
-  if(kUp.length) items.push({tag:'연속 증가',html:`4주 이상 계속 늘어난 키워드: ${kUp.map(x=>`<b>${x.kw}</b> ${x.n}주`).join(', ')}`});
-
-  // 기록 시작 이후 최고·최저
-  const hi=[],lo=[];
-  S.forEach(s=>{
-    const c=qv(s,L);if(c==null) return;
-    const v=s.vals.map((_,i)=>qv(s,i)).filter(x=>x!=null);
-    if(v.length<5) return;
-    if(c>=Math.max(...v)) hi.push(s.kw); else if(c<=Math.min(...v)) lo.push(s.kw);
-  });
-  if(hi.length) items.push({tag:'최고치',html:`${W(0)} 기록 시작 이후 가장 높아요: <b>${hi.join(', ')}</b>`});
-  if(lo.length) items.push({tag:'최저치',html:`${W(0)} 기록 시작 이후 가장 낮아요: <b>${lo.join(', ')}</b>`});
-
-  // 시디즈 제품 중 선방·부진
-  const pr=sdProd.map(s=>{const a=qv(s,L),b=qv(s,P);return a!=null&&b!=null?{kw:s.kw,pct:qPct(a,b)}:null;})
-    .filter(Boolean).sort((a,b)=>b.pct-a.pct);
-  if(pr.length>=2) items.push({tag:'시디즈 제품',html:`최근 ${NW}주 가장 선방 <b>${pr[0].kw}</b> ${qPctTxt(pr[0].pct)} · 가장 부진 <b>${pr[pr.length-1].kw}</b> ${qPctTxt(pr[pr.length-1].pct)}`});
-
-  // 이번 주 새로 추가된 키워드
-  const nw=S.filter(s=>qv(s,L)!=null&&s.vals.slice(0,L).every((_,i)=>qv(s,i)==null)).map(s=>s.kw);
-  if(nw.length) items.push({tag:'신규',html:`이번 주 새로 추가된 키워드: <b>${nw.join(', ')}</b> · 다음 주부터 증감 비교가 돼요`});
-
-  // 입력 오류 의심 값
-  const bad=[];
-  S.forEach(s=>s.bad.forEach(i=>bad.push(`<b>${s.kw}</b> ${W(i)} ${s.vals[i].toLocaleString()} (앞뒤 주 ${s.vals[i-1].toLocaleString()} · ${s.vals[i+1].toLocaleString()})`)));
-  if(bad.length) items.push({tag:'데이터 점검',warn:true,html:`시트 입력 확인이 필요해 보여요: ${bad.join(', ')} — 그래프에 빨간 테두리 점으로 표시했고, 증감 계산에서는 뺐어요`});
-
-  // 쿼리 = 매주 월요일 기준 최근 한 달 검색수 → 4주 전 값과 비교하면 직전 한 달과 겹치지 않게 비교됨
-  return{sub:`${W(L)} 기록 기준 · 쿼리 = 최근 한 달 검색수 · 전주(${W(L-1)}) · ${NW}주 전(${W(P)}, 직전 한 달) 대비 · 규칙 기반 자동 계산 (AI 미사용)`,kpis,items};
-}
-
-function renderQInsight(rows,dates){
-  const sub=document.getElementById('qisub'),kpi=document.getElementById('qikpi'),list=document.getElementById('qilist');
-  if(!sub) return;
-  const r=qInsights(rows,dates);
-  if(!r){sub.textContent='주차 기록이 2주 이상 쌓이면 증감 인사이트가 자동으로 나와요';kpi.innerHTML='';list.innerHTML='';return;}
-  sub.textContent=r.sub;
-  kpi.innerHTML=r.kpis.map(k=>`<div class="qk"><div class="k-lbl">${k.label}</div><div class="qk-v"${k.color?` style="color:${k.color}"`:''}>${k.val}</div><div class="qk-s">${k.sub}</div></div>`).join('');
-  list.innerHTML=r.items.map(it=>`<div class="qi"><span class="qi-tag${it.warn?' warn':''}">${it.tag}</span><div>${it.html}</div></div>`).join('');
-}
-
-function renderTab3(p3){
-  const yr=p3.filter(r=>r.year===selYearQ);
-  // x축 = 값이 기록된 월요일 날짜들
-  const dates=[...new Set(yr.filter(r=>r.query>0).map(r=>r.date))].sort();
-  const labels=dates.map(qLbl);
-  const brandRows=yr.filter(r=>r.g1==='브랜드');
-  const prodRows=yr.filter(r=>r.g1==='제품명');
-  const genRows=yr.filter(r=>r.g1==='일반');
-
-  const dsBrand=buildQDatasets(brandRows,'brand',dates);
-  const dsProd=buildQDatasets(prodRows,'prod',dates);
-  const dsGen=buildQDatasets(genRows,'gen',dates);
-
-  makeQChart('qChart_brand',dsBrand,labels);
-  makeQChart('qChart_prod',dsProd,labels);
-  makeQChart('qChart_gen',dsGen,labels);
-
-  buildLegend(document.getElementById('leg3brand'),'qChart_brand',dsBrand);
-  buildLegend(document.getElementById('leg3prod'),'qChart_prod',dsProd);
-  buildLegend(document.getElementById('leg3gen'),'qChart_gen',dsGen);
-
-  renderQInsight(yr,dates);
 }
 
 window.onload=()=>{fetchAll();setTimeout(initScoreTrack,500);};
